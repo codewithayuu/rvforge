@@ -25,7 +25,7 @@ void rvforge_rvv_dgemv(long m, long n,
             vl = __riscv_vsetvl_e64m4((size_t)(n - j));
             vfloat64m4_t va = __riscv_vle64_v_f64m4(row + j, vl);
             vfloat64m4_t vx = __riscv_vle64_v_f64m4(x + j, vl);
-            vacc = __riscv_vfmacc_vv_f64m4(vacc, va, vx, vl);
+            vacc = __riscv_vfmacc_vv_f64m4_tu(vacc, va, vx, vl);
         }
 
         vfloat64m1_t vscalar = __riscv_vfmv_v_f_f64m1(0.0,

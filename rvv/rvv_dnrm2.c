@@ -17,7 +17,7 @@ double rvforge_rvv_dnrm2(long n,
         for (long i = 0; i < n; i += (long)vl) {
             vl = __riscv_vsetvl_e64m4((size_t)(n - i));
             vfloat64m4_t vx = __riscv_vle64_v_f64m4(x + i, vl);
-            vssq = __riscv_vfmacc_vv_f64m4(vssq, vx, vx, vl);
+            vssq = __riscv_vfmacc_vv_f64m4_tu(vssq, vx, vx, vl);
         }
 
         vfloat64m1_t vscalar = __riscv_vfmv_v_f_f64m1(0.0,
