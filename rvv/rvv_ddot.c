@@ -18,7 +18,7 @@ double rvforge_rvv_ddot(long n,
             vl = __riscv_vsetvl_e64m4((size_t)(n - i));
             vfloat64m4_t vx = __riscv_vle64_v_f64m4(x + i, vl);
             vfloat64m4_t vy = __riscv_vle64_v_f64m4(y + i, vl);
-            vacc = __riscv_vfmacc_vv_f64m4(vacc, vx, vy, vl);
+            vacc = __riscv_vfmacc_vv_f64m4_tu(vacc, vx, vy, vl);
         }
 
         vfloat64m1_t vscalar = __riscv_vfmv_v_f_f64m1(0.0,
